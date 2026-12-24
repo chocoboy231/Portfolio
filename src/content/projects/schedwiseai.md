@@ -33,7 +33,7 @@ This approach is called a genetic algorithm.
 
 Suppose the schedule is finished and a teacher suddenly can’t work on Wednesdays. Generating a new schedule would fix it, but it would also move classes that had no problem.
 
-SchedWiseAI keeps every class that still works and finds new places only for the ones affected. [Try both ways yourself](#try-it).
+SchedWiseAI keeps every class that still works and finds new places only for the ones affected. [Try both ways yourself](#try-it), or [read why it works this way](/articles/move-only-what-broke).
 
 <figure class="shot">
 

@@ -16,4 +16,8 @@ export const collections = {
       cover: image().optional(),
     }),
   }),
+  articles: defineCollection({
+    loader: glob({ pattern: '*.md', base: './src/content/articles' }),
+    schema: z.object({ title: z.string(), summary: z.string(), date: z.date() }),
+  }),
 };

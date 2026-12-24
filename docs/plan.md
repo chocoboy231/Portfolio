@@ -12,7 +12,7 @@ A visitor should quickly learn who Denber is, see SchedWiseAI, and reach the res
 - Projects: list, plus a full SchedWiseAI case study
 - About: story, goals, skills (used / familiar / learning), resume download
 - Contact: form, email, GitHub
-- Blog: added when 2-3 articles exist
+- Articles: started with one on 2026-12-24, at Denber's request
 
 ## Approach
 Chosen: **Astro + Tailwind**, a static site with projects and articles as Markdown files.
@@ -34,11 +34,12 @@ No database, admin panel or login. A form service handles contact messages.
 - [x] Frontend proposals: all four built 2026-12-24 (`design/frontend-proposals.html`)
 - [ ] 4. Check: phones, accessibility, speed, contact form
 - [ ] 5. Launch: on hold (Denber, 2026-12-24). Suggested: Vercel with a private GitHub repository
-- [ ] 6. Later: blog, more projects
+- [ ] 6. Later: more articles, more projects
 
 ## Facts behind the site
 - "87 vs 423 of 800 classes": measured 2026-12-24 on the local SchedWiseAI-main copy with
   `node docs/measure-schedwiseai.cjs <path to engine.js> 1 41`. Results vary a little per run.
+  A repeat the same day gave 88 vs 419 (88 classes affected, no failed updates). The SchedWiseAI README reports an older check: 77 vs 819 of 955.
 - `npm audit` flags Astro's SVG optimizer (build time only, not sent to visitors). The offered fix downgrades Astro; recheck on Astro updates.
 
 - Resume approved 2026-12-24. Edit `src/pages/resume.astro`, then run `npm run resume`.

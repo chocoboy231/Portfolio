@@ -8,6 +8,13 @@ repo: https://github.com/chocoboy231/PHP-CRUD-DEVEGA
 order: 2
 ---
 
-## What it does
+## Handled with care
 
-I built this for a class exam. It covers the four things almost every business app does with data: create, read, update and delete.
+- Form values are sent to the database separately from the SQL, which blocks SQL injection.
+- Names and other details are escaped before they’re shown, so they can’t run as code.
+
+## What I’d improve now
+
+- Editing should check the fields as carefully as adding does.
+- The repository needs a setup file for the database, so others can run it.
+- There’s no sign-in yet, so it isn’t ready for real student data.

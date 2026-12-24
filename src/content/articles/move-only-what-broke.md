@@ -18,10 +18,14 @@ So a good update has two jobs: fix what broke, and leave everything else alone. 
 
 ## How the update works
 
+<div class="shot steps">
+
 1. **Find what broke.** The program checks every class against the rules: is the teacher available, is the room suitable, is anyone booked twice? If two classes clash, one keeps its place and only the other is marked.
 2. **Hold everything else still.** Classes that still work keep their teacher, time and room. Those places count as taken.
 3. **Try the smallest change first.** Each affected class looks for a new time with the same teacher, and keeps the same room if it can. Only then does it try another qualified teacher.
 4. **Make room only if needed.** If a class fits nowhere, the program may move the classes blocking it. If that doesn’t work, it puts them back.
+
+</div>
 
 Step 4 means an update can sometimes move a class that wasn’t broken. Once a schedule is approved, that step is switched off. A class that fits nowhere is reported, so a person can decide.
 

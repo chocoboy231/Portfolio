@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import StudentCrud from '../../components/StudentCrud.astro';
 import TeacherDemo from '../../components/TeacherDemo.astro';
 export async function getStaticPaths() {
   return (await getCollection('projects')).map((project) => ({ params: { id: project.id }, props: { project } }));
@@ -12,6 +13,7 @@ const { Content } = await render(project);
 <Base title={data.title} description={data.summary} tone="lab">
   <h1 slot="head" class="max-w-[15ch]">{data.headline}</h1>
   <article>
+    {project.id === 'student-records' && <StudentCrud />}
     <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[3fr_1fr]">
       <dl class="space-y-4 self-start border-t border-line pt-5 lg:order-last">
         <div><dt class="font-bold">Project</dt><dd>{data.title}</dd></div>

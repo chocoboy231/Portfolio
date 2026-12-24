@@ -1,4 +1,6 @@
 ---
+import { Image } from 'astro:assets';
+import records from '../assets/student-records-read.png';
 import Base from '../layouts/Base.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
 import Week from '../components/Week.astro';
@@ -18,5 +20,26 @@ import Week from '../components/Week.astro';
       <p><a class="link" href="/projects/schedwiseai">Read how it works</a></p>
     </div>
     <BeforeAfter />
+  </section>
+  <section class="mt-24">
+    <h2 class="sm:text-5xl">More from my week</h2>
+    <ul class="mt-8 grid gap-2 md:grid-cols-[3fr_2fr]">
+      <li class="flex flex-col gap-2.5 overflow-hidden rounded-sm bg-lab p-5 pb-0 sm:p-8 sm:pb-0">
+        <h3 class="text-2xl">Student records</h3>
+        <p>My solo project: adding, viewing, editing and deleting records with PHP and MySQL.</p>
+        <p><a class="link" href="/projects/student-records">See Student records</a></p>
+        <Image src={records} alt="" widths={[480, 960, 1500]} sizes="(min-width: 768px) 55vw, 90vw" class="mt-auto h-auto w-full pt-4" />
+      </li>
+      <li class="flex flex-col gap-2.5 rounded-sm bg-online p-5 sm:p-8">
+        <h3 class="text-2xl">Why SchedWiseAI moves only the affected classes</h3>
+        <p>Starting over is the easy fix. It’s also the one that disturbs the most people.</p>
+        <p><a class="link" href="/articles/move-only-what-broke">Read the article</a></p>
+        <figure class="bars mt-auto pt-6">
+          <div>Update: 87<i style="width:10.9%;background:var(--color-moved)"></i></div>
+          <div>Start over: 423<i style="width:52.9%;background:var(--color-ink)"></i></div>
+          <figcaption>Classes moved, out of 800 in 40 sample schedules.</figcaption>
+        </figure>
+      </li>
+    </ul>
   </section>
 </Base>

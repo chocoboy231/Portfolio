@@ -1,0 +1,25 @@
+/* Timetable board shared by the demos. Set --cols and --rows on the board, --d and --p on each class. */
+.grid-board {
+  --h: 92px;
+  list-style: none !important; margin: 0 !important; padding: 0 !important; /* wins over article lists */
+  position: relative; overflow: hidden; height: calc(var(--rows) * var(--h)); background-color: #fff; border: 1px solid var(--color-line); border-radius: 4px;
+  background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+  background-size: 100% var(--h), calc(100% / var(--cols)) 100%; background-position: 0 -1px, -1px 0;
+}
+.grid-board .class {
+  position: absolute; width: calc(100% / var(--cols)); height: var(--h); left: calc(var(--d) * 100% / var(--cols)); top: calc(var(--p) * var(--h)); padding: 4px;
+  transition: left .6s cubic-bezier(.2, .8, .2, 1), top .6s cubic-bezier(.2, .8, .2, 1);
+}
+.grid-board .class div { position: relative; height: 100%; padding: 8px 10px; border-radius: 4px; background: var(--color-online); font-size: 15px; line-height: 1.3; }
+.grid-board b, .grid-board .class span:not(.sr-only), .grid-board em { display: block; }
+.grid-board em { font-style: normal; font-weight: 600; }
+.grid-board .ana div { background: var(--color-lab); }
+.grid-board .bad div { box-shadow: inset 0 0 0 3px var(--color-ink); }
+.grid-board .moved div { box-shadow: inset 0 0 0 3px var(--color-moved); }
+@media (max-width: 719px) {
+  .grid-board { --h: 68px; }
+  .grid-board .class { padding: 2px; }
+  .grid-board .class div { padding: 7px 5px; font-size: 12px; letter-spacing: -.02em; }
+}
+@media (max-width: 359px) { .grid-board .class div { padding: 7px 3px; font-size: 11px; } }
+@media (prefers-reduced-motion: reduce) { .grid-board .class { transition: none; } }

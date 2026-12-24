@@ -1,0 +1,23 @@
+---
+import { Image } from 'astro:assets';
+import create from '../assets/student-records-create.png';
+import read from '../assets/student-records-read.png';
+import update from '../assets/student-records-update.png';
+import remove from '../assets/student-records-delete.png';
+const parts = [
+  { title: 'Create', text: 'Every field is required. A student number or email that’s already used is refused, with a reason.', src: create, alt: 'Add Student form showing the message: a record with that student number or email already exists', place: 'md:row-span-2' },
+  { title: 'Read', text: 'Every record in one table, newest first.', src: read, alt: 'Table of five sample students with Edit and Delete buttons', place: 'md:col-span-2' },
+  { title: 'Update', text: 'The form opens with the current details filled in.', src: update, alt: 'Edit Student form filled in with a sample student’s details' },
+  { title: 'Delete', text: 'It asks first, and names the student.', src: remove, alt: 'Confirm Delete message naming a sample student' },
+];
+---
+<p class="max-w-[62ch] text-xl">I built this for a class exam. It covers the four things almost every business app does with data. The students shown are made up.</p>
+<ul class="mt-10 mb-16 grid gap-2 md:grid-cols-[1.45fr_1fr_1fr]">
+  {parts.map((p) => (
+    <li class:list={['flex flex-col gap-2 overflow-hidden rounded-sm bg-lab p-5 pb-0 sm:p-8 sm:pb-0', p.place]}>
+      <h2>{p.title}</h2>
+      <p>{p.text}</p>
+      <Image src={p.src} alt={p.alt} widths={[400, 760, p.src.width]} sizes="(min-width: 768px) 40vw, 90vw" class="mt-auto h-auto w-full pt-4" />
+    </li>
+  ))}
+</ul>

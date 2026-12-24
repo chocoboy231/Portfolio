@@ -81,10 +81,10 @@ Left-align text, use sentence case, and keep lines under about 65 characters.
 
 Everything on the site is built like a timetable, so new parts should be too.
 
-- **Page header:** a full-width color band with grid lines. Yellow for a project, blue for other pages, Ink for Home. On wide screens, three blocks fill the right side.
+- **Page header:** a full-width color band with grid lines. Yellow for a project, blue for other pages, Ink for Home. On wide screens, blocks fill the right side, arranged differently for each section (`decos` in `src/layouts/Base.astro`).
 - **Footer:** Ink, with the internship message large and one yellow button.
 - **Filled block:** something real, such as a project or a class. Small rounded corners, no shadow.
-- **Dashed outline:** an open slot. Use it only for the internship invitation.
+- **Dashed outline:** an open slot. Use it only for the internship invitation and its hint in page headers.
 - **Orange outline:** something that moved. In a demo, add the word "Moved".
 - **Ink outline:** a conflict in a demo, with the word "Conflict".
 - **Main button:** Ink on light backgrounds, yellow on Ink. Other buttons are outlined.

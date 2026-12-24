@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Social images</title>
+<!-- Open with #link-preview (1200x630) or #linkedin-banner (1584x396), then capture at that window size. -->
+<style>
+@font-face{font-family:SG;src:url(../../node_modules/@fontsource-variable/schibsted-grotesk/files/schibsted-grotesk-latin-wght-normal.woff2) format("woff2");font-weight:400 900}
+:root{--ink:#16264a;--paper:#f4f7fb;--line:#cbd6e6;--lab:#ffe48f;--online:#bcdcf7}
+*{box-sizing:border-box;margin:0}
+body{font-family:SG,sans-serif;color:var(--ink);background:var(--paper)}
+main{display:none;position:relative;overflow:hidden}main:target{display:block}
+h1{font-weight:700;letter-spacing:-.035em;line-height:1}
+.grid{position:absolute;background-color:#fff;background-image:linear-gradient(var(--line) 2px,transparent 2px),linear-gradient(90deg,var(--line) 2px,transparent 2px);background-size:var(--w) var(--h)}
+.b{position:absolute;left:calc(var(--x)*var(--w) + 8px);top:calc(var(--y)*var(--h) + 8px);width:calc(var(--w) - 14px);height:calc(var(--n,1)*var(--h) - 14px);border-radius:8px;background:var(--online);padding:16px 18px;font-weight:700;line-height:1.15}
+.y{background:var(--lab)}
+
+#link-preview{width:1200px;height:630px}
+#link-preview h1{position:absolute;left:64px;top:64px;width:610px;font-size:86px}
+#link-preview p{position:absolute;left:64px;bottom:60px;font-size:30px;line-height:1.35}
+#link-preview .grid{--w:240px;--h:126px;left:690px;top:0;width:510px;height:630px;border-left:2px solid var(--line)}
+#link-preview .b{font-size:28px}
+
+#linkedin-banner{width:1584px;height:396px}
+#linkedin-banner .grid{--w:198px;--h:99px;inset:0;background-color:var(--paper)}
+#linkedin-banner .b{font-size:22px}
+/* Covers grid lines behind the words */
+#linkedin-banner div.words{position:absolute;left:596px;top:101px;width:590px;height:196px;background:var(--paper);display:flex;flex-direction:column;justify-content:center;gap:16px;padding-left:20px}
+#linkedin-banner h1{font-size:58px}
+#linkedin-banner p{font-size:23px;white-space:nowrap}
+</style>
+<main id="link-preview">
+  <h1>I build software<br>that makes<br>things fit.</h1>
+  <p><b>Denber De Vega</b><br>IT student and developer</p>
+  <div class="grid">
+    <div class="b y" style="--x:0;--y:0;--n:3">SchedWiseAI</div>
+    <div class="b" style="--x:1;--y:1;--n:2">About me</div>
+    <div class="b" style="--x:0;--y:4">Resume</div>
+    <div class="b y" style="--x:1;--y:3">Student records</div>
+  </div>
+</main>
+<main id="linkedin-banner">
+  <div class="grid">
+    <div class="b" style="--x:0;--y:0"></div>
+    <div class="b y" style="--x:2;--y:0;--n:2"></div>
+    <div class="b" style="--x:6;--y:0;--n:2"></div>
+    <div class="b y" style="--x:7;--y:1;--n:3"></div>
+    <div class="b" style="--x:4;--y:3"></div>
+    <div class="b y" style="--x:5;--y:0"></div>
+  </div>
+  <div class="words"><h1>I build software that makes things fit.</h1><p>BSIT student working toward full-stack development</p></div>
+</main>
+</html>

@@ -1,0 +1,101 @@
+---
+// Longest first (place() needs that). wide/narrow: [day, period] before the script runs, or without it.
+const blocks = [
+  { href: '/projects/schedwiseai', label: 'SchedWiseAI', note: 'Class scheduling for colleges', length: 3, wide: [0, 0], narrow: [0, 0], project: true },
+  { href: '/about', label: 'About me', note: 'Student, builder', length: 2, wide: [2, 2], narrow: [1, 1] },
+  { href: '/projects/student-records', label: 'Student records', length: 1, wide: [3, 1], narrow: [2, 0], project: true },
+  { href: '/projects', label: 'All projects', length: 1, wide: [4, 3], narrow: [0, 4] },
+  { href: '/contact', label: 'Contact', length: 1, wide: [5, 0], narrow: [2, 3] },
+];
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const times = ['7:00', '8:30', '10:00', '11:30', '1:00', '2:30'];
+---
+<div class="week">
+  <div class="days" aria-hidden="true">{days.map((d) => <span>{d}</span>)}</div>
+  <div class="times" aria-hidden="true">{times.map((t) => <span>{t}</span>)}</div>
+  <ul class="board">
+    {blocks.map((b) => (
+      <li class:list={['block', b.project && 'project']} data-length={b.length}
+        style={`--length:${b.length};--wd:${b.wide[0]};--wp:${b.wide[1]};--nd:${b.narrow[0]};--np:${b.narrow[1]}`}>
+        <a href={b.href}>{b.label}{b.note && <small>{b.note}</small>}</a>
+      </li>
+    ))}
+  </ul>
+</div>
+<div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 sm:pl-[52px]">
+  <button hidden class="min-h-11 cursor-pointer rounded-sm bg-ink px-5 font-semibold text-white hover:bg-ink/85">Reschedule my week</button>
+  <span>Every block is a link.</span>
+</div>
+
+<script>
+  import { place } from '../lib/place.js';
+
+  const board = document.querySelector<HTMLElement>('.board')!;
+  const button = document.querySelector<HTMLButtonElement>('button[hidden]')!;
+  const blocks = [...board.querySelectorAll<HTMLElement>('.block')];
+  const lengths = blocks.map((b) => Number(b.dataset.length));
+  const narrow = matchMedia('(max-width: 719px)');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let timer = 0;
+
+  function move(spots: number[][]) {
+    blocks.forEach((b, i) => {
+      b.style.setProperty('--d', String(spots[i][0]));
+      b.style.setProperty('--p', String(spots[i][1]));
+    });
+  }
+  function settle() {
+    move(narrow.matches ? place(lengths, 3, 6) : place(lengths, 6, 5));
+    board.classList.remove('clash');
+  }
+  function reschedule() {
+    clearTimeout(timer);
+    if (still.matches) return settle();
+    board.classList.add('clash');
+    move(blocks.map((_, i) => [1 + (i % 2), i % 3]));
+    timer = window.setTimeout(settle, 800);
+  }
+
+  button.hidden = false;
+  button.addEventListener('click', reschedule);
+  narrow.addEventListener('change', settle);
+  reschedule();
+</script>
+
+<style>
+  .week {
+    --cols: 6; --rows: 5; --row: 76px;
+    display: grid; grid-template-columns: 52px 1fr; grid-template-rows: 32px calc(var(--rows) * var(--row));
+    font-size: 14px; line-height: 1.2;
+  }
+  .days { grid-column: 2; display: grid; grid-template-columns: repeat(var(--cols), 1fr); font-weight: 600; }
+  .times { font-variant-numeric: tabular-nums; line-height: 1; }
+  .times span { display: block; height: var(--row); }
+  .times span:nth-child(6) { display: none; }
+  .board {
+    position: relative; overflow: hidden; background-color: #fff; border: 1px solid var(--color-line); border-radius: 4px;
+    background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 100% var(--row), calc(100% / var(--cols)) 100%; background-position: 0 -1px, -1px 0;
+  }
+  .block {
+    position: absolute; padding: 4px;
+    width: calc(100% / var(--cols)); height: calc(var(--length) * var(--row));
+    left: calc(var(--d, var(--wd)) * 100% / var(--cols)); top: calc(var(--p, var(--wp)) * var(--row));
+    transition: left .6s cubic-bezier(.2, .8, .2, 1), top .6s cubic-bezier(.2, .8, .2, 1);
+  }
+  .block a { display: block; height: 100%; padding: 10px 12px; border-radius: 4px; background: var(--color-online); font-weight: 700; font-size: 17px; }
+  .block.project a { background: var(--color-lab); }
+  .block a:hover { box-shadow: inset 0 0 0 2px var(--color-ink); }
+  .block a:focus-visible { outline-offset: -3px; }
+  .block small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; }
+  .clash .block a { box-shadow: inset 0 0 0 2px var(--color-moved); }
+  @media (max-width: 719px) {
+    .week { --cols: 3; --rows: 6; --row: 70px; grid-template-columns: 42px 1fr; font-size: 13px; }
+    .days span:nth-child(n + 4) { display: none; }
+    .times span:nth-child(6) { display: block; }
+    .block { padding: 3px; left: calc(var(--d, var(--nd)) * 100% / var(--cols)); top: calc(var(--p, var(--np)) * var(--row)); }
+    .block a { padding: 8px 5px; font-size: 13px; letter-spacing: -.02em; }
+    .block small { font-size: 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .block { transition: none; } }
+</style>

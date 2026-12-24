@@ -1,0 +1,37 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/schibsted-grotesk';
+
+@theme {
+  --font-sans: 'Schibsted Grotesk Variable', system-ui, sans-serif;
+  --color-ink: #16264a;
+  --color-paper: #f4f7fb;
+  --color-line: #cbd6e6;
+  --color-lab: #ffe48f;
+  --color-online: #bcdcf7;
+  --color-moved: #e2661a;
+}
+
+@layer base {
+  body { @apply bg-paper text-ink font-sans text-lg leading-relaxed; }
+  h1, h2, h3 { @apply font-bold tracking-tight text-balance; }
+  h1 { @apply text-4xl leading-[1.05] sm:text-6xl; }
+  h2 { @apply text-3xl leading-tight; }
+  :focus-visible { @apply outline-3 outline-offset-3 outline-ink; }
+}
+
+@layer components {
+  .link { @apply font-semibold underline underline-offset-4 hover:decoration-2; }
+  .prose > :not(.shot) { @apply max-w-[65ch]; }
+  .shot { @apply my-10; }
+  .shot img { @apply h-auto w-full rounded-sm border border-line; }
+  .shot figcaption { @apply mt-3 text-base; }
+  .prose h2 { @apply mt-14 mb-4; }
+  .prose p { @apply mt-4; }
+  .prose ol, .prose ul { @apply mt-4 space-y-2 pl-6; }
+  .prose ol { @apply list-decimal; }
+  .prose ul { @apply list-disc; }
+  .bars { @apply mt-8 space-y-4; }
+  .bars div { @apply font-bold; }
+  .bars i { @apply mt-1 block h-6 rounded-sm; }
+  .bars figcaption { @apply text-base; }
+}

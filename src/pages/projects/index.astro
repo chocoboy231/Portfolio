@@ -1,0 +1,19 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Projects" description="Software projects by Denber De Vega, including SchedWiseAI, a class scheduling system for colleges.">
+  <h1>Projects</h1>
+  <ul class="mt-12">
+    {projects.map(({ id, data }) => (
+      <li class="grid gap-x-16 gap-y-3 border-t border-line py-10 md:grid-cols-[3fr_2fr]">
+        <h2 class="sm:text-5xl"><a class="underline-offset-8 hover:underline" href={`/projects/${id}`}>{data.title}</a></h2>
+        <div class="space-y-2">
+          <p>{data.summary}</p>
+          <p class="text-base">{data.tools.join(', ')}</p>
+        </div>
+      </li>
+    ))}
+  </ul>
+</Base>

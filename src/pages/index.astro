@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import Week from '../components/Week.astro';
+---
+<Base description="Denber De Vega is an IT student in Quezon City working toward full-stack development. See SchedWiseAI and other projects.">
+  <div class="mb-9 grid items-end gap-x-16 gap-y-6 md:grid-cols-[3fr_2fr]">
+    <h1 class="xl:text-[88px]">I build software that makes things fit.</h1>
+    <p>I’m Denber, an IT student in Quezon City working toward full-stack development. My biggest project turns a college’s clashing classes into one workable week.</p>
+  </div>
+  <Week />
+  <section class="mt-24 grid gap-x-16 gap-y-6 md:grid-cols-[3fr_2fr]">
+    <h2 class="sm:text-5xl">SchedWiseAI plans a college’s week without double-booking anyone.</h2>
+    <div class="space-y-4">
+      <p>It matches teachers, rooms and sections, then improves the timetable over many rounds. When one teacher’s availability changes, it updates only the classes affected.</p>
+      <p><a class="link" href="/projects/schedwiseai">Read how it works</a></p>
+    </div>
+  </section>
+</Base>

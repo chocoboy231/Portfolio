@@ -1,0 +1,50 @@
+# Portfolio website plan
+
+Roadmap approved 2026-12-24. This file also tracks decisions and open items.
+
+## Purpose
+Help Denber De Vega, a third-year BSIT student, apply for internships and jobs.
+Readers: recruiters, internship coordinators, professors, other developers.
+A visitor should quickly learn who Denber is, see SchedWiseAI, and reach the resume or contact form.
+
+## Pages
+- Home: name, one-line intro, SchedWiseAI, links to projects and resume
+- Projects: list, plus a full SchedWiseAI case study
+- About: story, goals, skills (used / familiar / learning), resume download
+- Contact: form, email, GitHub
+- Blog: added when 2-3 articles exist
+
+## Approach
+Chosen: **Astro + Tailwind**, a static site with projects and articles as Markdown files.
+- Next.js: more complex than this site needs.
+- Plain HTML/CSS: repeated markup gets hard to maintain.
+
+No database, admin panel or login. A form service handles contact messages.
+
+## Must hold
+- Modern minimalist, recognisable, not a template
+- Works on phones, by keyboard, and with reduced motion
+- Honest: no skill, result or role Denber cannot back up; teamwork and AI use are stated
+- No private details published without Denber's approval
+
+## Roadmap
+- [x] 1. Design: Timetable chosen from `design/homepage-looks.html`
+- [x] 2. Setup: Astro project in its own Git repository
+- [ ] 3. Build: Home, Projects, About done; Contact shows the email, form still to add; Resume needs a PDF
+- [ ] 4. Check: phones, accessibility, speed, contact form
+- [ ] 5. Launch: choose a host and put it online
+- [ ] 6. Later: blog, more projects
+
+## Facts behind the site
+- "87 vs 423 of 800 classes": measured 2026-12-24 on the local SchedWiseAI-main copy with
+  `node docs/measure-schedwiseai.cjs <path to engine.js> 1 41`. Results vary a little per run.
+- `npm audit` flags Astro's SVG optimizer (build time only, not sent to visitors). The offered fix downgrades Astro; recheck on Astro updates.
+
+- Brand guide approved 2026-12-24: `docs/brand-guidelines.md`.
+- Denber confirmed on 2026-12-24: did most of the SchedWiseAI development, used Claude for planning and development, and Student records was a solo class exam.
+
+## Needed from Denber
+- Resume (PDF)
+- Team credits: the brief says four members, the SchedWiseAI README lists three
+- Teammates' permission to be named
+- The rest of CLAUDE.md section 6, which stops at "The system"

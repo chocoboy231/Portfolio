@@ -22,11 +22,30 @@
 
 @layer components {
   .prose a { @apply font-semibold underline underline-offset-4 hover:decoration-2; }
+  .wrap { @apply mx-auto w-full max-w-[1440px] px-5 sm:px-10 lg:px-16; }
+  .tone-ink { @apply bg-ink text-white; --grid: rgb(255 255 255 / .09); }
+  .tone-ink :focus-visible { @apply outline-white; }
+  .tone-lab { @apply bg-lab; --grid: rgb(22 38 74 / .1); --deco: var(--color-online); }
+  .tone-online { @apply bg-online; --grid: rgb(22 38 74 / .1); --deco: var(--color-lab); }
+  .band {
+    --col: 12.5%; --row: 96px;
+    @apply relative overflow-hidden lg:min-h-[calc(3*var(--row))] print:min-h-0;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 100% var(--row), var(--col) 100%;
+  }
+  .band h1 { @apply xl:text-7xl; }
+  .deco { @apply absolute inset-0 hidden lg:block; }
+  .deco i { @apply absolute rounded-sm; width: calc(var(--col) - 8px); }
+  .deco i:nth-child(1) { left: calc(5 * var(--col) + 5px); top: calc(2 * var(--row) + 5px); height: calc(var(--row) - 9px); background: #fff; }
+  .deco i:nth-child(2) { left: calc(6 * var(--col) + 5px); top: 5px; height: calc(2 * var(--row) - 9px); background: var(--deco); }
+  .deco i:nth-child(3) { left: calc(7 * var(--col) + 5px); top: calc(var(--row) + 5px); height: calc(2 * var(--row) - 9px); background: var(--color-ink); }
+  .btn-lab { @apply inline-flex min-h-11 cursor-pointer items-center rounded-sm bg-lab px-5 font-semibold text-ink hover:bg-white; }
   .link { @apply font-semibold underline underline-offset-4 hover:decoration-2; }
   .prose > :not(.shot) { @apply max-w-[65ch]; }
   .shot { @apply my-10; }
   .shot img { @apply h-auto w-full rounded-sm border border-line; }
   .shot figcaption { @apply mt-3 text-base; }
+  .prose > :first-child { @apply mt-0; }
   .prose h2 { @apply mt-14 mb-4; }
   .prose p { @apply mt-4; }
   .prose ol, .prose ul { @apply mt-4 space-y-2 pl-6; }
@@ -44,6 +63,10 @@
 
 @media print {
   @page { size: A4; margin: 16mm 18mm; }
+  /* Positioned boxes print last in the PDF's text, which would put the name at the end for resume scanners. */
+  .band, .band .wrap { position: static; background: none; }
+  .deco { display: none; }
+  .wrap { max-width: none; padding: 0; }
   body { padding: 0; background: #fff; font-size: 10.5pt; line-height: 1.5; }
   .resume { max-width: none; }
   /* Tight spacing makes PDF text lose its spaces, which breaks resume scanners. */

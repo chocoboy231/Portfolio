@@ -9,11 +9,11 @@ const { project } = Astro.props;
 const { data } = project;
 const { Content } = await render(project);
 ---
-<Base title={data.title} description={data.summary}>
+<Base title={data.title} description={data.summary} tone="lab">
+  <h1 slot="head" class="max-w-[15ch]">{data.headline}</h1>
   <article>
-    <h1 class="max-w-[18ch]">{data.headline}</h1>
-    <div class="mt-10 grid gap-x-16 gap-y-8 lg:grid-cols-[3fr_1fr]">
-      <dl class="space-y-4 self-start border-t border-line pt-5 lg:order-last lg:mt-14">
+    <div class="grid gap-x-16 gap-y-8 lg:grid-cols-[3fr_1fr]">
+      <dl class="space-y-4 self-start border-t border-line pt-5 lg:order-last">
         <div><dt class="font-bold">Project</dt><dd>{data.title}</dd></div>
         <div><dt class="font-bold">My role</dt><dd>{data.role}</dd></div>
         <div><dt class="font-bold">Built with</dt><dd>{data.tools.join(', ')}</dd></div>

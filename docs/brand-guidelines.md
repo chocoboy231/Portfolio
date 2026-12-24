@@ -1,6 +1,7 @@
 # Brand guidelines: Denber De Vega
 
 Look approved 2026-12-24. Updated the same day to cover the cards, demo, articles and link preview image; the look did not change.
+Color bands and navy footer added later that day, after Denber found the site plain.
 Colors and fonts live in `src/styles/global.css`; if this file and that one differ, the CSS is right.
 
 ## Core idea
@@ -61,7 +62,7 @@ One free, open-source family for everything. Contrast comes from size and weight
 | Element | Desktop | Mobile | Weight | Line height |
 |---|---|---|---|---|
 | Homepage headline | 88px | 36px | 700 | 1.05 |
-| Page heading | 60px | 36px | 700 | 1.05 |
+| Page heading | 60-72px | 36px | 700 | 1.05 |
 | Section heading | 30-48px | 30px | 700 | 1.25 |
 | Body | 18px | 18px | 400 | 1.625 |
 | Menu | 18px | 15px | 400, current page 700 | 1.625 |
@@ -80,11 +81,13 @@ Left-align text, use sentence case, and keep lines under about 65 characters.
 
 Everything on the site is built like a timetable, so new parts should be too.
 
+- **Page header:** a full-width color band with grid lines. Yellow for a project, blue for other pages, Ink for Home. On wide screens, three blocks fill the right side.
+- **Footer:** Ink, with the internship message large and one yellow button.
 - **Filled block:** something real, such as a project or a class. Small rounded corners, no shadow.
 - **Dashed outline:** an open slot. Use it only for the internship invitation.
 - **Orange outline:** something that moved. In a demo, add the word "Moved".
 - **Ink outline:** a conflict in a demo, with the word "Conflict".
-- **Ink button:** the main action. Other buttons are outlined.
+- **Main button:** Ink on light backgrounds, yellow on Ink. Other buttons are outlined.
 - Blocks slide once when Home opens, then only when a visitor asks. With reduced motion they change place without sliding.
 
 ## 5. Voice & Tone

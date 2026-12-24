@@ -1,6 +1,6 @@
 ---
 title: SchedWiseAI
-headline: Planning a college’s week without double-booking anyone
+headline: Planning a college’s week without double‑booking anyone
 summary: A scheduling system that gives every class a teacher, a time and a room, and updates only what it must when something changes.
 role: Lead developer, group capstone project
 tools: [JavaScript, React, Node.js, SQLite, Tailwind CSS]

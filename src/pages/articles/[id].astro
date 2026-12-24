@@ -9,9 +9,9 @@ const { Content } = await render(Astro.props.article);
 const date = data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
 ---
 <Base title={data.title} description={data.summary}>
-  <article>
-    <h1 class="max-w-[18ch]">{data.title}</h1>
+  <Fragment slot="head">
+    <h1 class="max-w-[17ch]">{data.title}</h1>
     <p class="mt-6">Denber De Vega, <time datetime={data.date.toISOString().slice(0, 10)}>{date}</time></p>
-    <div class="prose mt-10"><Content /></div>
-  </article>
+  </Fragment>
+  <article class="prose"><Content /></article>
 </Base>

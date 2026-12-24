@@ -5,8 +5,8 @@ import Base from '../../layouts/Base.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Projects" description="Software projects by Denber De Vega, including SchedWiseAI, a class scheduling system for colleges.">
-  <h1>Projects</h1>
-  <ul class="mt-10 grid gap-2 md:grid-cols-[2fr_1fr]">
+  <h1 slot="head">Projects</h1>
+  <ul class="grid gap-2 md:grid-cols-[2fr_1fr]">
     {projects.map(({ id, data }) => (
       <li class:list={['flex flex-col gap-2.5 overflow-hidden rounded-sm bg-lab p-5 sm:p-8', data.cover && 'pb-0! md:row-span-2']}>
         <h2><a class="underline-offset-4 hover:underline" href={`/projects/${id}`}>{data.title}</a></h2>

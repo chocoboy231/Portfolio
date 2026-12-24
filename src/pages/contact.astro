@@ -2,9 +2,12 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Contact" description="Contact Denber De Vega about internships in web development.">
-  <h1>Have an internship in mind?</h1>
-  <div class="prose mt-8 space-y-4">
-    <p>I’m looking for an internship in web development.</p>
-    <p>Email me at <a class="link break-words" href="mailto:denberdevefa06@gmail.com">denberdevefa06@gmail.com</a>, or see my work on <a class="link" href="https://github.com/chocoboy231">GitHub</a>.</p>
-  </div>
+  <Fragment slot="head">
+    <h1 class="max-w-[13ch]">Have an internship in mind?</h1>
+    <p class="mt-8 text-xl sm:text-3xl">Email me at<br /><a class="link break-words" href="mailto:denberdevefa06@gmail.com">denberdevefa06@gmail.com</a></p>
+  </Fragment>
+  <ul class="grid gap-2 md:grid-cols-2">
+    <li class="rounded-sm bg-lab p-5 sm:p-8"><h2><a class="underline-offset-4 hover:underline" href="/projects">See my projects</a></h2><p class="mt-3">What I built, how it works and what it can’t do yet.</p></li>
+    <li class="rounded-sm bg-online p-5 sm:p-8"><h2><a class="underline-offset-4 hover:underline" href="/resume">Read my resume</a></h2><p class="mt-3">On one page, with a PDF to download.</p></li>
+  </ul>
 </Base>

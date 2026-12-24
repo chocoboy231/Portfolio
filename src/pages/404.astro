@@ -2,6 +2,6 @@
 import Base from '../layouts/Base.astro';
 ---
 <Base title="Page not found" description="This page does not exist.">
-  <h1>Nothing is scheduled here.</h1>
-  <p class="mt-8">This page doesn’t exist. <a class="link" href="/">Go to the homepage</a></p>
+  <h1 slot="head" class="max-w-[15ch]">Nothing is scheduled here.</h1>
+  <p>This page doesn’t exist. <a class="link" href="/">Go to the homepage</a></p>
 </Base>

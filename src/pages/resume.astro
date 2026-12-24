@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import { skills } from '../lib/skills.js';
 ---
 <Base title="Resume" description="Resume of Denber De Vega, a third-year BSIT student looking for a web development internship.">
-  <article class="resume max-w-[75ch]">
+  <div slot="head" class="resume">
     <h1>Denber De Vega</h1>
     <p class="mt-4">
       Quezon City, Philippines<br />
@@ -14,7 +14,9 @@ import { skills } from '../lib/skills.js';
     <p class="mt-6 print:hidden">
       <a class="inline-flex min-h-11 items-center rounded-sm bg-ink px-5 font-semibold text-white hover:bg-ink/85" href="/denber-de-vega-resume.pdf" download>Download as PDF</a>
     </p>
-    <p class="mt-8">Third-year BSIT student working toward full-stack development. Lead developer of a class scheduling system for colleges. Looking for a web development internship.</p>
+  </div>
+  <article class="resume max-w-[75ch]">
+    <p class="print:mt-8">Third-year BSIT student working toward full-stack development. Lead developer of a class scheduling system for colleges. Looking for a web development internship.</p>
 
     <h2>Education</h2>
     <h3>Bachelor of Science in Information Technology</h3>

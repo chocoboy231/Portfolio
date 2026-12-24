@@ -1,0 +1,95 @@
+---
+const classes = [
+  ['Math', 'Ana', 0, 0], ['Stats', 'Ana', 2, 0], ['Algebra', 'Ana', 2, 2], ['Web', 'Ben', 0, 2], ['Data', 'Carla', 1, 1],
+  ['Art', 'Dan', 1, 3], ['Physics', 'Ben', 2, 3], ['English', 'Carla', 3, 1], ['History', 'Dan', 4, 0], ['Security', 'Ben', 4, 2],
+] as const;
+const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+---
+<section id="try-it" class="mt-20 grid items-start gap-x-14 gap-y-8 md:grid-cols-[1fr_2fr]">
+  <div>
+    <h2 class="sm:text-5xl">Ana can’t teach on Wednesday. Now what?</h2>
+    <p id="tally" role="status" class="mt-5 min-h-[3.2em] text-xl font-bold">Two of Ana’s classes are on Wednesday.</p>
+    <div id="acts" hidden class="flex flex-wrap gap-2">
+      <button data-act="update" class="bg-ink text-white">Update only what’s affected</button>
+      <button data-act="over" class="bg-white">Start over</button>
+      <button data-act="reset" class="bg-white">Reset</button>
+    </div>
+    <p class="mt-4 text-base">A small illustration of the idea, not the real SchedWiseAI scheduler. It uses one room and ten classes.</p>
+  </div>
+  <div>
+    <div class="days" aria-hidden="true">{days.map((d) => <span>{d}</span>)}</div>
+    <ul class="grid-board">
+      {classes.map(([name, teacher, d, p]) => (
+        <li class:list={['class', teacher === 'Ana' && 'ana', teacher === 'Ana' && d === 2 && 'bad']} data-teacher={teacher} data-day={d} data-period={p} style={`--d:${d};--p:${p}`}>
+          <div><b>{name}</b><span>{teacher}</span><span class="when sr-only">{days[d]}</span><em>{teacher === 'Ana' && d === 2 && 'Conflict'}</em></div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<script>
+  import { reschedule } from '../lib/reschedule.js';
+
+  const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+  const items = [...document.querySelectorAll<HTMLElement>('.class')];
+  const start = items.map((el): [number, number] => [Number(el.dataset.day), Number(el.dataset.period)]);
+  const breaks = (i: number, [day]: [number, number]) => items[i].dataset.teacher === 'Ana' && day === 2;
+  const tally = document.querySelector('#tally')!;
+
+  function show(slots: [number, number][]) {
+    let moved = 0;
+    items.forEach((el, i) => {
+      const bad = breaks(i, slots[i]);
+      const changed = String(slots[i]) !== String(start[i]);
+      if (changed) moved++;
+      el.style.setProperty('--d', String(slots[i][0]));
+      el.style.setProperty('--p', String(slots[i][1]));
+      el.classList.toggle('bad', bad);
+      el.classList.toggle('moved', changed);
+      el.querySelector('.when')!.textContent = days[slots[i][0]];
+      el.querySelector('em')!.textContent = bad ? 'Conflict' : changed ? 'Moved' : '';
+    });
+    return moved;
+  }
+  const plan = (keep: (i: number) => boolean) => show(reschedule(start, { days: 5, periods: 4, keep, breaks }));
+  const acts: Record<string, () => string> = {
+    update: () => `Fixed. ${plan((i) => !breaks(i, start[i]))} of 10 classes moved.`,
+    over: () => `Fixed, but ${plan(() => false)} of 10 classes moved.`,
+    reset: () => (show(start), 'Two of Ana’s classes are on Wednesday.'),
+  };
+
+  const bar = document.querySelector<HTMLElement>('#acts')!;
+  bar.hidden = false;
+  bar.addEventListener('click', (e) => {
+    const act = (e.target as HTMLElement).closest('button')?.dataset.act;
+    if (act) tally.textContent = acts[act]();
+  });
+</script>
+
+<style>
+  button { min-height: 44px; padding: 0 18px; border: 1px solid var(--color-ink); border-radius: 4px; font-weight: 600; cursor: pointer; }
+  .days { display: grid; grid-template-columns: repeat(5, 1fr); padding-bottom: 6px; font-size: 15px; font-weight: 600; }
+  .grid-board {
+    --h: 92px;
+    position: relative; overflow: hidden; height: calc(4 * var(--h)); background-color: #fff; border: 1px solid var(--color-line); border-radius: 4px;
+    background-image: linear-gradient(var(--color-line) 1px, transparent 1px), linear-gradient(90deg, var(--color-line) 1px, transparent 1px);
+    background-size: 100% var(--h), 20% 100%; background-position: 0 -1px, -1px 0;
+  }
+  .class {
+    position: absolute; width: 20%; height: var(--h); left: calc(var(--d) * 20%); top: calc(var(--p) * var(--h)); padding: 4px;
+    transition: left .6s cubic-bezier(.2, .8, .2, 1), top .6s cubic-bezier(.2, .8, .2, 1);
+  }
+  .class div { position: relative; height: 100%; padding: 8px 10px; border-radius: 4px; background: var(--color-online); font-size: 15px; line-height: 1.3; }
+  .class b, .class span:not(.sr-only), .class em { display: block; }
+  .class em { font-style: normal; font-weight: 600; }
+  .ana div { background: var(--color-lab); }
+  .bad div { box-shadow: inset 0 0 0 3px var(--color-ink); }
+  .moved div { box-shadow: inset 0 0 0 3px var(--color-moved); }
+  @media (max-width: 719px) {
+    .grid-board { --h: 68px; }
+    .class { padding: 2px; }
+    .class div { padding: 7px 5px; font-size: 12px; letter-spacing: -.02em; }
+  }
+  @media (prefers-reduced-motion: reduce) { .class { transition: none; } }
+</style>

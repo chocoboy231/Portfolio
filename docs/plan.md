@@ -31,8 +31,9 @@ No database, admin panel or login. A form service handles contact messages.
 - [x] 1. Design: Timetable chosen from `design/homepage-looks.html`
 - [x] 2. Setup: Astro project in its own Git repository
 - [x] 3. Build: Home, Projects, About, Resume, Contact (email link; form skipped for now)
+- [x] Frontend proposals: all four built 2026-12-24 (`design/frontend-proposals.html`)
 - [ ] 4. Check: phones, accessibility, speed, contact form
-- [ ] 5. Launch: choose a host and put it online
+- [ ] 5. Launch: on hold (Denber, 2026-12-24). Suggested: Vercel with a private GitHub repository
 - [ ] 6. Later: blog, more projects
 
 ## Facts behind the site
@@ -41,6 +42,7 @@ No database, admin panel or login. A form service handles contact messages.
 - `npm audit` flags Astro's SVG optimizer (build time only, not sent to visitors). The offered fix downgrades Astro; recheck on Astro updates.
 
 - Resume approved 2026-12-24. Edit `src/pages/resume.astro`, then run `npm run resume`.
+- Journey dates on About confirmed by Denber 2026-12-24.
 - Brand guide approved 2026-12-24: `docs/brand-guidelines.md`.
 - Denber confirmed on 2026-12-24: did most of the SchedWiseAI development, used Claude for planning and development, and Student records was a solo class exam.
 

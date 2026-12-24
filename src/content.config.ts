@@ -5,7 +5,7 @@ import { z } from 'astro/zod';
 export const collections = {
   projects: defineCollection({
     loader: glob({ pattern: '*.md', base: './src/content/projects' }),
-    schema: z.object({
+    schema: ({ image }) => z.object({
       title: z.string(),
       headline: z.string(),
       summary: z.string(),
@@ -13,6 +13,7 @@ export const collections = {
       tools: z.array(z.string()),
       repo: z.url(),
       order: z.number(),
+      cover: image().optional(),
     }),
   }),
 };

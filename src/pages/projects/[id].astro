@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import TeacherDemo from '../../components/TeacherDemo.astro';
 export async function getStaticPaths() {
   return (await getCollection('projects')).map((project) => ({ params: { id: project.id }, props: { project } }));
 }
@@ -20,5 +21,6 @@ const { Content } = await render(project);
       </dl>
       <div class="prose"><Content /></div>
     </div>
+    {project.id === 'schedwiseai' && <TeacherDemo />}
   </article>
 </Base>

@@ -1,19 +1,24 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 ---
 <Base title="Projects" description="Software projects by Denber De Vega, including SchedWiseAI, a class scheduling system for colleges.">
   <h1>Projects</h1>
-  <ul class="mt-12">
+  <ul class="mt-10 grid gap-2 md:grid-cols-[2fr_1fr]">
     {projects.map(({ id, data }) => (
-      <li class="grid gap-x-16 gap-y-3 border-t border-line py-10 md:grid-cols-[3fr_2fr]">
-        <h2 class="sm:text-5xl"><a class="underline-offset-8 hover:underline" href={`/projects/${id}`}>{data.title}</a></h2>
-        <div class="space-y-2">
-          <p>{data.summary}</p>
-          <p class="text-base">{data.tools.join(', ')}</p>
-        </div>
+      <li class:list={['flex flex-col gap-2.5 overflow-hidden rounded-sm bg-lab p-5 sm:p-8', data.cover && 'pb-0! md:row-span-2']}>
+        <h2><a class="underline-offset-4 hover:underline" href={`/projects/${id}`}>{data.title}</a></h2>
+        <p>{data.summary}</p>
+        <p class="text-base">{data.role}. {data.tools.join(', ')}</p>
+        {data.cover && <Image src={data.cover} alt="" widths={[480, 960, 1440]} sizes="(min-width: 768px) 60vw, 90vw" class="mt-4 h-[clamp(200px,30vw,400px)] w-full rounded-t-sm object-cover object-left-top" />}
       </li>
     ))}
+    <li class="flex flex-col gap-2.5 rounded-sm border-2 border-dashed border-ink/50 p-5 sm:p-8">
+      <h2>This slot is open</h2>
+      <p>I’m looking for a web development internship.</p>
+      <p><a class="link" href="/contact">Contact me</a></p>
+    </li>
   </ul>
 </Base>

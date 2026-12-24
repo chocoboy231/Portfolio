@@ -1,0 +1,29 @@
+---
+import { Image } from 'astro:assets';
+import conflicts from '../assets/schedwiseai-conflicts.png';
+import repaired from '../assets/schedwiseai-repaired.png';
+const shots = [
+  { id: 'before', label: 'Before: 8 conflicts', src: conflicts, alt: 'SchedWiseAI listing eight broken rules, each with an explanation' },
+  { id: 'after', label: 'After: no conflicts', src: repaired, alt: 'The repaired timetable, marked conflict-free, with moved classes outlined in orange' },
+];
+---
+<fieldset class="compare">
+  <legend class="sr-only">Choose a screenshot</legend>
+  {shots.map((s, i) => <><input class="sr-only" type="radio" name="shot" id={s.id} checked={i === 0} /><label for={s.id}>{s.label}</label></>)}
+  <div class="frame">
+    {shots.map((s) => <Image class={`shot-${s.id}`} src={s.src} alt={s.alt} widths={[480, 800, 1146]} sizes="(min-width: 768px) 60vw, 90vw" />)}
+  </div>
+</fieldset>
+
+<style>
+  .compare { position: relative; min-width: 0; }
+  label {
+    display: inline-flex; align-items: center; min-height: 44px; margin: 0 4px 12px 0; padding: 0 18px; cursor: pointer;
+    font-weight: 600; background: #fff; border: 1px solid var(--color-ink); border-radius: 4px;
+  }
+  input:checked + label { background: var(--color-ink); color: #fff; }
+  input:focus-visible + label { outline: 3px solid var(--color-ink); outline-offset: 3px; }
+  .frame { display: grid; overflow: hidden; aspect-ratio: 1146 / 838; background: #fff; border: 1px solid var(--color-line); border-radius: 4px; }
+  .frame :global(img) { grid-area: 1 / 1; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: top left; }
+  .compare:has(#before:checked) :global(.shot-after), .compare:has(#after:checked) :global(.shot-before) { visibility: hidden; }
+</style>

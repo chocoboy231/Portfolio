@@ -1,6 +1,13 @@
 ---
 import Base from '../layouts/Base.astro';
 import { skills } from '../lib/skills.js';
+const journey = [
+  { when: 'Nov 2025', title: 'Student records', text: 'A PHP and MySQL app, built on my own for a class exam.' },
+  { when: 'Sep 2026', title: 'SchedWiseAI begins', text: 'The first prototype of our group capstone project.' },
+  { when: 'Dec 2026', title: 'SchedWiseAI grows up', text: 'Accounts, a server, a database and 362 automated tests.' },
+  { when: 'Next', title: 'An internship', text: 'Learning how a professional team builds software.' },
+];
+const chip = ['bg-lab', 'bg-online', 'border-2 border-online'];
 ---
 <Base title="About" description="Denber De Vega is a third-year BSIT student at World Citi Colleges, Quezon City, working toward full-stack development.">
   <h1>Still a student, already building.</h1>
@@ -9,10 +16,32 @@ import { skills } from '../lib/skills.js';
     <p>I learn best by building. SchedWiseAI took me through interface design, a scheduling algorithm, accounts and a database in one project.</p>
     <p>I’m also interested in cybersecurity, cloud computing and DevOps.</p>
   </div>
-  <h2 class="mt-20">Skills</h2>
-  <dl class="mt-6">
-    {skills.map(([level, names]) => (
-      <div class="grid gap-x-16 border-t border-line py-5 sm:grid-cols-[1fr_3fr]"><dt class="font-bold">{level}</dt><dd>{names}</dd></div>
-    ))}
-  </dl>
+  <div class="mt-20 grid gap-x-18 gap-y-14 lg:grid-cols-2">
+    <section>
+      <h2>So far</h2>
+      <ol class="mt-6">
+        {journey.map((j, i) => (
+          <li class="grid grid-cols-[3.5rem_14px_1fr] gap-x-3 sm:grid-cols-[5.5rem_14px_1fr] sm:gap-x-4">
+            <span class="font-semibold">{j.when}</span>
+            <span class="relative" aria-hidden="true">
+              {i < journey.length - 1 && <span class="absolute top-2 -bottom-2 left-1.5 w-0.5 bg-line" />}
+              <span class="absolute top-2 size-3.5 rounded-[3px] bg-ink" />
+            </span>
+            <div class="pb-7"><h3>{j.title}</h3><p>{j.text}</p></div>
+          </li>
+        ))}
+      </ol>
+    </section>
+    <section>
+      <h2>Skills</h2>
+      {skills.map(([level, names], i) => (
+        <div class="mt-6">
+          <h3>{level}</h3>
+          <ul class="mt-2 flex flex-wrap gap-1.5">
+            {names.split(', ').map((name) => <li class:list={['rounded-sm px-3.5 py-1.5', chip[i]]}>{name}</li>)}
+          </ul>
+        </div>
+      ))}
+    </section>
+  </div>
 </Base>

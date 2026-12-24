@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import BeforeAfter from '../components/BeforeAfter.astro';
 import Week from '../components/Week.astro';
 ---
 <Base description="Denber De Vega is an IT student in Quezon City working toward full-stack development. See SchedWiseAI and other projects.">
@@ -8,11 +9,12 @@ import Week from '../components/Week.astro';
     <p>I’m Denber, an IT student in Quezon City working toward full-stack development. My biggest project turns a college’s clashing classes into one workable week.</p>
   </div>
   <Week />
-  <section class="mt-24 grid gap-x-16 gap-y-6 md:grid-cols-[3fr_2fr]">
-    <h2 class="sm:text-5xl">SchedWiseAI plans a college’s week without double-booking anyone.</h2>
+  <section class="mt-24 grid items-center gap-x-14 gap-y-8 md:grid-cols-[1fr_2fr]">
     <div class="space-y-4">
-      <p>It matches teachers, rooms and sections, then improves the timetable over many rounds. When one teacher’s availability changes, it updates only the classes affected.</p>
+      <h2 class="sm:text-5xl">Eight conflicts in. None out.</h2>
+      <p>SchedWiseAI plans a college’s week. When something breaks, it explains each problem and moves only the classes affected. This example uses sample data.</p>
       <p><a class="link" href="/projects/schedwiseai">Read how it works</a></p>
     </div>
+    <BeforeAfter />
   </section>
 </Base>

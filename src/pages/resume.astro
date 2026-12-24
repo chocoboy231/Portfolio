@@ -1,0 +1,42 @@
+---
+// After editing, run `npm run resume` to refresh the PDF.
+import Base from '../layouts/Base.astro';
+import { skills } from '../lib/skills.js';
+---
+<Base title="Resume" description="Resume of Denber De Vega, a third-year BSIT student looking for a web development internship.">
+  <article class="resume max-w-[75ch]">
+    <h1>Denber De Vega</h1>
+    <p class="mt-4">
+      Quezon City, Philippines<br />
+      <a class="link" href="mailto:denberdevefa06@gmail.com">denberdevefa06@gmail.com</a><br />
+      <a class="link" href="https://github.com/chocoboy231">github.com/chocoboy231</a>
+    </p>
+    <p class="mt-6 print:hidden">
+      <a class="inline-flex min-h-11 items-center rounded-sm bg-ink px-5 font-semibold text-white hover:bg-ink/85" href="/denber-de-vega-resume.pdf" download>Download as PDF</a>
+    </p>
+    <p class="mt-8">Third-year BSIT student working toward full-stack development. Lead developer of a class scheduling system for colleges. Looking for a web development internship.</p>
+
+    <h2>Education</h2>
+    <h3>Bachelor of Science in Information Technology</h3>
+    <p>World Citi Colleges, Quezon City. Third year, in progress.</p>
+
+    <h2>Projects</h2>
+    <h3>SchedWiseAI: lead developer, group capstone project</h3>
+    <p>JavaScript, React, Node.js, SQLite, Tailwind CSS</p>
+    <ul>
+      <li>Did most of the development of a system that gives every class a teacher, a time and a room without double-booking.</li>
+      <li>Its scheduler uses a genetic algorithm and updates only the classes a change affects. In a test on 40 sample schedules, updating moved 87 of 800 classes; starting over moved 423.</li>
+      <li>Includes role-based accounts, two-step sign-in, Excel import and 362 automated tests.</li>
+      <li>Used Claude, an AI assistant, for planning and development.</li>
+    </ul>
+    <h3>Student records: solo class exam</h3>
+    <p>PHP, MySQL</p>
+    <ul><li>Built an app for adding, viewing, editing and deleting student records.</li></ul>
+
+    <h2>Skills</h2>
+    <dl>{skills.map(([level, names]) => <div><dt class="inline font-bold">{level}:</dt>{' '}<dd class="inline">{names}</dd></div>)}</dl>
+
+    <h2>Interests</h2>
+    <p>UI/UX design, cybersecurity, cloud computing and DevOps</p>
+  </article>
+</Base>

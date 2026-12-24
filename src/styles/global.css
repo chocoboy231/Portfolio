@@ -34,4 +34,19 @@
   .bars div { @apply font-bold; }
   .bars i { @apply mt-1 block h-6 rounded-sm; }
   .bars figcaption { @apply text-base; }
+  .resume h2 { @apply mt-10 border-t border-line pt-5; }
+  .resume h3 { @apply mt-4 text-xl; }
+  .resume ul { @apply mt-2 list-disc space-y-1 pl-6; }
+  .resume dl { @apply mt-4; }
+}
+
+@media print {
+  @page { size: A4; margin: 16mm 18mm; }
+  body { padding: 0; background: #fff; font-size: 10.5pt; line-height: 1.5; }
+  .resume { max-width: none; }
+  /* Tight spacing makes PDF text lose its spaces, which breaks resume scanners. */
+  .resume :is(h1, h2, h3) { letter-spacing: normal; word-spacing: .15em; }
+  .resume h1 { font-size: 26pt; }
+  .resume h2 { margin-top: 14pt; padding-top: 8pt; font-size: 14pt; }
+  .resume h3 { font-size: 11.5pt; }
 }

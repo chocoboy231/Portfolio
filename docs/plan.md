@@ -30,7 +30,7 @@ No database, admin panel or login. A form service handles contact messages.
 ## Roadmap
 - [x] 1. Design: Timetable chosen from `design/homepage-looks.html`
 - [x] 2. Setup: Astro project in its own Git repository
-- [ ] 3. Build: Home, Projects, About done; Contact shows the email, form still to add; Resume needs a PDF
+- [x] 3. Build: Home, Projects, About, Resume, Contact (email link; form skipped for now)
 - [ ] 4. Check: phones, accessibility, speed, contact form
 - [ ] 5. Launch: choose a host and put it online
 - [ ] 6. Later: blog, more projects
@@ -40,11 +40,11 @@ No database, admin panel or login. A form service handles contact messages.
   `node docs/measure-schedwiseai.cjs <path to engine.js> 1 41`. Results vary a little per run.
 - `npm audit` flags Astro's SVG optimizer (build time only, not sent to visitors). The offered fix downgrades Astro; recheck on Astro updates.
 
+- Resume approved 2026-12-24. Edit `src/pages/resume.astro`, then run `npm run resume`.
 - Brand guide approved 2026-12-24: `docs/brand-guidelines.md`.
 - Denber confirmed on 2026-12-24: did most of the SchedWiseAI development, used Claude for planning and development, and Student records was a solo class exam.
 
 ## Needed from Denber
-- Resume (PDF)
 - Team credits: the brief says four members, the SchedWiseAI README lists three
 - Teammates' permission to be named
 - The rest of CLAUDE.md section 6, which stops at "The system"

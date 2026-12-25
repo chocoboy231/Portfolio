@@ -35,6 +35,7 @@ No database, admin panel or login. A form service handles contact messages.
 - [x] Design plan: all five steps built 2026-12-24 (`design/design-plan.html`); About has no photo for now
 - [x] Interactive parts, 2026-12-25: draggable week on Home, a small working Student records demo (JavaScript, nothing saved or sent), and skills lit by project on About
 - [x] Student records app fixes pushed to its public repository 2026-12-25, and its page updated to match
+- [x] Second design pass, 2026-12-25: email starter on Contact (opens the visitor's own email app, no server), SchedWiseAI demo moved to the top with a before/after switch, fuller Projects and Articles cards, draggable week on the not-found page
 - [ ] 4. Check: phones, accessibility, speed, contact form
 - [ ] 5. Launch: on hold (Denber, 2026-12-24). Suggested: Vercel with a private GitHub repository
 - [ ] 6. Later: more articles, more projects

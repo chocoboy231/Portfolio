@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import records from '../assets/student-records-read.png';
 import Base from '../layouts/Base.astro';
 import BeforeAfter from '../components/BeforeAfter.astro';
+import MovedBars from '../components/MovedBars.astro';
 import Week from '../components/Week.astro';
 ---
 <Base description="Denber De Vega is an IT student in Quezon City working toward full-stack development. See SchedWiseAI and other projects." tone="ink">
@@ -34,11 +35,7 @@ import Week from '../components/Week.astro';
         <h3 class="text-2xl">Why SchedWiseAI moves only the affected classes</h3>
         <p>Starting over is the easy fix. It’s also the one that disturbs the most people.</p>
         <p><a class="link" href="/articles/move-only-what-broke">Read the article</a></p>
-        <figure class="bars mt-auto pt-6">
-          <div>Update: 87<i style="width:10.9%;background:var(--color-moved)"></i></div>
-          <div>Start over: 423<i style="width:52.9%;background:var(--color-ink)"></i></div>
-          <figcaption>Classes moved, out of 800 in 40 sample schedules.</figcaption>
-        </figure>
+        <MovedBars />
       </li>
     </ul>
   </section>

@@ -1,5 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
+import MovedBars from '../../components/MovedBars.astro';
 import Base from '../../layouts/Base.astro';
 const articles = (await getCollection('articles')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
 ---
@@ -8,8 +9,12 @@ const articles = (await getCollection('articles')).sort((a, b) => b.data.date.ge
   <ul class="space-y-2">
     {articles.map(({ id, data }) => (
       <li class="grid gap-x-16 gap-y-3 rounded-sm bg-online p-5 sm:p-8 md:grid-cols-2">
-        <h2><a class="underline-offset-4 hover:underline" href={`/articles/${id}`}>{data.title}</a></h2>
-        <p>{data.summary}</p>
+        <div class="space-y-3">
+          <h2 class="sm:text-5xl"><a class="underline-offset-4 hover:underline" href={`/articles/${id}`}>{data.title}</a></h2>
+          <p class="text-base">{data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</p>
+          <p>{data.summary}</p>
+        </div>
+        {id === 'move-only-what-broke' && <MovedBars />}
       </li>
     ))}
   </ul>

@@ -6,6 +6,7 @@ role: Solo, class exam
 tools: [PHP, MySQL]
 repo: https://github.com/chocoboy231/PHP-CRUD-DEVEGA
 order: 2
+cover: ../../assets/student-records-read.png
 ---
 
 ## Handled with care

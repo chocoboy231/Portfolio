@@ -1,0 +1,58 @@
+---
+// Prepares an email in the visitor's own email app, so the site needs no server and keeps no messages.
+const topics = [
+  { label: 'An internship', subject: 'Web development internship', body: 'Hi Denber,\n\nI’m [your name] from [company]. We have an internship you may like.\n\nWhat you’d work on:\nStart date:\nOn site or remote:\n' },
+  { label: 'One of your projects', subject: 'About your project', body: 'Hi Denber,\n\nI was looking at [project] and wanted to ask about\n' },
+  { label: 'Something else', subject: 'Hello from your portfolio', body: 'Hi Denber,\n\n' },
+];
+---
+<section id="starter" hidden data-address="denberdevefa06@gmail.com" class="flex flex-col rounded-sm border border-line bg-white p-5 sm:p-8 md:row-span-2">
+  <h2 id="about">What’s it about?</h2>
+  <div role="group" aria-labelledby="about" class="mt-4 flex flex-wrap gap-2">
+    {topics.map((t) => <button class="btn" aria-pressed="false" data-subject={t.subject} data-body={t.body}>{t.label}</button>)}
+  </div>
+  <label class="mt-6 font-semibold" for="message">Your message</label>
+  <textarea id="message" rows="9" class="mt-1 w-full rounded-sm border border-ink bg-white p-3"></textarea>
+  <div class="mt-4 flex flex-wrap gap-2">
+    <a id="open" class="btn inline-flex items-center bg-ink text-white hover:bg-ink hover:underline" href="mailto:denberdevefa06@gmail.com">Open in my email app</a>
+    <button class="btn" id="copy-message">Copy message</button>
+    <button class="btn" id="copy-address">Copy my address</button>
+  </div>
+  <p id="copied" role="status" class="mt-3 min-h-[1.7em] text-base">Nothing is sent until you send it from your email.</p>
+</section>
+
+<script>
+  const starter = document.querySelector<HTMLElement>('#starter')!;
+  const message = starter.querySelector('textarea')!;
+  const topics = [...starter.querySelectorAll<HTMLButtonElement>('[data-body]')];
+  const status = starter.querySelector('#copied')!;
+  const address = starter.dataset.address!;
+  let chosen = topics[0];
+
+  function link() {
+    const body = message.value.replace(/\r?\n/g, '\r\n');
+    starter.querySelector<HTMLAnchorElement>('#open')!.href = `mailto:${address}?subject=${encodeURIComponent(chosen.dataset.subject!)}&body=${encodeURIComponent(body)}`;
+  }
+  function choose(topic: HTMLButtonElement) {
+    // Never replaces words the visitor has typed.
+    if (!message.value || message.value === chosen.dataset.body) message.value = topic.dataset.body!;
+    chosen = topic;
+    topics.forEach((t) => t.setAttribute('aria-pressed', String(t === topic)));
+    link();
+  }
+  async function copy(text: string, done: string) {
+    try {
+      await navigator.clipboard.writeText(text);
+      status.textContent = done;
+    } catch {
+      status.textContent = 'Your browser didn’t allow copying. Please select the text and copy it.';
+    }
+  }
+
+  topics.forEach((t) => t.addEventListener('click', () => choose(t)));
+  message.addEventListener('input', link);
+  starter.querySelector('#copy-message')!.addEventListener('click', () => copy(message.value, 'Message copied.'));
+  starter.querySelector('#copy-address')!.addEventListener('click', () => copy(address, `Copied ${address}`));
+  choose(chosen);
+  starter.hidden = false;
+</script>

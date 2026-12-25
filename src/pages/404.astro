@@ -1,7 +1,11 @@
 ---
+import Week from '../components/Week.astro';
 import Base from '../layouts/Base.astro';
 ---
-<Base title="Page not found" description="This page does not exist.">
-  <h1 slot="head" class="max-w-[15ch]">Nothing is scheduled here.</h1>
-  <p>This page doesn’t exist. <a class="link" href="/">Go to the homepage</a></p>
+<Base title="Page not found" description="This page does not exist." tone="ink">
+  <Fragment slot="head">
+    <h1>Nothing is scheduled here.</h1>
+    <p class="mt-5 mb-9">This page doesn’t exist. Pick a block below, or <a class="link" href="/">go to the homepage</a>.</p>
+    <Week />
+  </Fragment>
 </Base>

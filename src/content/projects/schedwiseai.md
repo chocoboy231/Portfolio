@@ -35,20 +35,6 @@ Suppose the schedule is finished and a teacher suddenly can’t work on Wednesda
 
 SchedWiseAI keeps every class that still works and finds new places only for the ones affected. [Try both ways yourself](#try-it), or [read why it works this way](/articles/move-only-what-broke).
 
-<figure class="shot">
-
-![A list of eight broken rules, such as a teacher or a room booked for two classes at once, each with an explanation](../../assets/schedwiseai-conflicts.png)
-
-<figcaption>Eight conflicts, added on purpose. Each one says what is wrong and where.</figcaption>
-</figure>
-
-<figure class="shot">
-
-![The same timetable after the update, marked conflict-free, with the moved classes outlined in orange](../../assets/schedwiseai-repaired.png)
-
-<figcaption>After the update: no conflicts, with the moved classes outlined in orange.</figcaption>
-</figure>
-
 Across 40 sample schedules, the difference was large.
 
 <figure class="bars">

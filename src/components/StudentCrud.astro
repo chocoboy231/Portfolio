@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import StudentDemo from './StudentDemo.astro';
 import create from '../assets/student-records-create.png';
 import read from '../assets/student-records-read.png';
 import update from '../assets/student-records-update.png';
@@ -12,10 +13,12 @@ const parts = [
 ];
 ---
 <p class="max-w-[62ch] text-xl">I built this for a class exam. It covers the four things almost every business app does with data. The students shown are made up.</p>
-<ul class="mt-10 mb-16 grid gap-2 md:grid-cols-[1.45fr_1fr_1fr]">
+<StudentDemo />
+<h2 class="mt-10">The real app, in PHP and MySQL</h2>
+<ul class="mt-6 mb-16 grid gap-2 md:grid-cols-[1.45fr_1fr_1fr]">
   {parts.map((p) => (
     <li class:list={['flex flex-col gap-2 overflow-hidden rounded-sm bg-lab p-5 pb-0 sm:p-8 sm:pb-0', p.place]}>
-      <h2>{p.title}</h2>
+      <h3 class="text-2xl">{p.title}</h3>
       <p>{p.text}</p>
       <Image src={p.src} alt={p.alt} widths={[400, 760, p.src.width]} sizes="(min-width: 768px) 40vw, 90vw" class="mt-auto h-auto w-full pt-4" />
     </li>

@@ -1,4 +1,5 @@
 ---
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { skills } from '../lib/skills.js';
 const journey = [
@@ -6,6 +7,7 @@ const journey = [
   { when: 'Sep to Dec 2026', title: 'SchedWiseAI', text: 'From a first prototype to accounts, a server, a database and 362 automated tests. Our group capstone project.', look: 'bg-lab lg:col-span-2' },
   { when: 'Next', title: 'An internship', text: 'Learning how a professional team builds software.', look: 'border-2 border-dashed border-ink/50' },
 ];
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const looks = ['bg-lab', 'bg-online', 'border-2 border-online'];
 ---
 <Base title="About" description="Denber De Vega is a third-year BSIT student at World Citi Colleges, Quezon City, working toward full-stack development.">
@@ -31,12 +33,36 @@ const looks = ['bg-lab', 'bg-online', 'border-2 border-online'];
     </ol>
   </div>
   <h2 class="mt-20">Skills</h2>
+  <div id="used" hidden class="mt-4 flex flex-wrap items-center gap-2">
+    <span class="mr-2">See the main tools in:</span>
+    {projects.map((p) => <button class="btn" aria-pressed="false" data-tools={p.data.tools.join(', ')}>{p.data.title}</button>)}
+  </div>
+  <p id="tools" role="status" class="sr-only"></p>
   <ul class="mt-6 grid gap-2 md:grid-cols-3">
     {skills.map(([level, names], i) => (
       <li class:list={['rounded-sm p-5 sm:p-7', looks[i]]}>
         <h3>{level}</h3>
-        <p class="mt-3 text-2xl leading-snug font-semibold">{names}</p>
+        <ul class="mt-4 flex flex-wrap gap-2 text-xl font-semibold">
+          {names.split(', ').map((name) => <li class="skill rounded-sm bg-white px-3 py-1.5 transition-colors">{name}</li>)}
+        </ul>
       </li>
     ))}
   </ul>
 </Base>
+
+<script>
+  const bar = document.querySelector<HTMLElement>('#used')!;
+  const buttons = [...bar.querySelectorAll('button')];
+  buttons.forEach((button) => button.addEventListener('click', () => {
+    const on = button.getAttribute('aria-pressed') === 'false';
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(on && b === button)));
+    const tools = on ? button.dataset.tools! : '';
+    document.querySelectorAll('.skill').forEach((s) => s.classList.toggle('lit', tools.split(', ').includes(s.textContent!)));
+    document.querySelector('#tools')!.textContent = on ? `${button.textContent}: ${tools}` : '';
+  }));
+  bar.hidden = false;
+</script>
+
+<style>
+  .skill.lit { background: var(--color-ink); color: #fff; }
+</style>

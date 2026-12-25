@@ -33,6 +33,7 @@ No database, admin panel or login. A form service handles contact messages.
 - [x] 3. Build: Home, Projects, About, Resume, Contact (email link; form skipped for now)
 - [x] Frontend proposals: all four built 2026-12-24 (`design/frontend-proposals.html`)
 - [x] Design plan: all five steps built 2026-12-24 (`design/design-plan.html`); About has no photo for now
+- [x] Interactive parts, 2026-12-25: draggable week on Home, a small working Student records demo (JavaScript, nothing saved or sent), and skills lit by project on About
 - [ ] 4. Check: phones, accessibility, speed, contact form
 - [ ] 5. Launch: on hold (Denber, 2026-12-24). Suggested: Vercel with a private GitHub repository
 - [ ] 6. Later: more articles, more projects

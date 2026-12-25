@@ -16,7 +16,7 @@ The idea outlives SchedWiseAI, because most software is about making people, dat
 |---|---|
 | Creative | The site menu is a timetable that rearranges itself |
 | Detail-oriented | Nothing overlaps, and every number can be traced to a test |
-| Growth-oriented | Skills are labelled honestly: have used, familiar with, learning next |
+| Growth-oriented | Skills are labelled honestly: have used, familiar with, still learning |
 
 ## 1. Color Palette
 
@@ -32,7 +32,7 @@ The idea outlives SchedWiseAI, because most software is about making people, dat
 | Name | Hex | Usage |
 |------|-----|-------|
 | Lab yellow | #FFE48F | Project blocks, "Have used" skills, the classes a demo is about |
-| Online blue | #BCDCF7 | All other blocks, "Familiar with" skills; outline only for "Learning next" |
+| Online blue | #BCDCF7 | All other blocks, "Familiar with" skills; outline only for "Still learning" |
 | Moved orange | #E2661A | Something that changed; outlines and chart bars only |
 
 ### Neutral Palette
@@ -89,6 +89,7 @@ Everything on the site is built like a timetable, so new parts should be too.
 - **Ink outline:** a conflict in a demo, with the word "Conflict".
 - **Main button:** Ink on light backgrounds, yellow on Ink. Other buttons are outlined.
 - Blocks slide once when Home opens, then only when a visitor asks. With reduced motion they change place without sliding.
+- **Interactive parts:** each one shows how the work behaves, not decoration. It must work by mouse, touch and keyboard, and the page must still make sense without JavaScript.
 
 ## 5. Voice & Tone
 

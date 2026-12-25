@@ -42,6 +42,7 @@
   }
   .deco .open { @apply border-2 border-dashed border-ink/50; }
   .btn-lab { @apply inline-flex min-h-11 cursor-pointer items-center rounded-sm bg-lab px-5 font-semibold text-ink hover:bg-white; }
+  .btn { @apply min-h-11 cursor-pointer rounded-sm border border-ink bg-white px-4 font-semibold hover:bg-online aria-pressed:bg-ink aria-pressed:text-white; }
   .link { @apply font-semibold underline underline-offset-4 hover:decoration-2; }
   .prose > :not(.shot) { @apply max-w-[65ch]; }
   .shot { @apply my-10; }

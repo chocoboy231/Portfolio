@@ -18,18 +18,18 @@ const times = ['7:00', '8:30', '10:00', '11:30', '1:00', '2:30'];
     {blocks.map((b) => (
       <li class:list={['block', b.project && 'project']} data-length={b.length}
         style={`--length:${b.length};--wd:${b.wide[0]};--wp:${b.wide[1]};--nd:${b.narrow[0]};--np:${b.narrow[1]}`}>
-        <a href={b.href}>{b.label}{b.note && <small>{b.note}</small>}</a>
+        <a href={b.href} draggable="false">{b.label}{b.note && <small>{b.note}</small>}</a>
       </li>
     ))}
   </ul>
 </div>
 <div class="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 sm:pl-[52px]">
   <button hidden class="btn-lab">Reschedule my week</button>
-  <span>Every block is a link.</span>
+  <span role="status">Every block is a link.</span>
 </div>
 
 <script>
-  import { place } from '../lib/place.js';
+  import { drop, place } from '../lib/place.js';
 
   const board = document.querySelector<HTMLElement>('.board')!;
   const button = document.querySelector<HTMLButtonElement>('button[hidden]')!;
@@ -37,7 +37,12 @@ const times = ['7:00', '8:30', '10:00', '11:30', '1:00', '2:30'];
   const lengths = blocks.map((b) => Number(b.dataset.length));
   const narrow = matchMedia('(max-width: 719px)');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const hint = document.querySelector('.week + div [role=status]')!;
+  const name = (i: number) => blocks[i].querySelector('a')!.firstChild!.textContent;
   let timer = 0;
+  let spots: [number, number][] = [];
+
+  const size = (): [number, number] => (narrow.matches ? [3, 6] : [6, 5]);
 
   function move(spots: number[][]) {
     blocks.forEach((b, i) => {
@@ -46,17 +51,84 @@ const times = ['7:00', '8:30', '10:00', '11:30', '1:00', '2:30'];
     });
   }
   function settle() {
-    move(narrow.matches ? place(lengths, 3, 6) : place(lengths, 6, 5));
+    spots = place(lengths, ...size());
+    move(spots);
     board.classList.remove('clash');
   }
   function reschedule() {
     clearTimeout(timer);
+    blocks.forEach((b) => b.classList.remove('made-room'));
     if (still.matches) return settle();
     board.classList.add('clash');
     move(blocks.map((_, i) => [1 + (i % 2), i % 3]));
     timer = window.setTimeout(settle, 800);
   }
 
+  // Shows the week as it would be with block i at this spot; the others step aside.
+  function preview(i: number, day: number, period: number) {
+    const [days, periods] = size();
+    const clamp = (n: number, max: number) => Math.min(Math.max(n, 0), max);
+    const next = drop(spots, lengths, i, [clamp(day, days - 1), clamp(period, periods - lengths[i])], days, periods);
+    move(next ?? spots);
+    blocks.forEach((b, k) => b.classList.toggle('made-room', !!next && k !== i && String(next[k]) !== String(spots[k])));
+    return next;
+  }
+  function keep(i: number, next: typeof spots | null) {
+    if (!next) return void (hint.textContent = `There’s no room for ${name(i)} there.`);
+    const moved = blocks.flatMap((_, k) => (k !== i && String(next[k]) !== String(spots[k]) ? [name(k)] : []));
+    spots = next;
+    hint.textContent = moved.length ? `${moved.join(' and ')} moved to make room. Everything else stayed.` : `${name(i)} moved. Everything else stayed.`;
+  }
+
+  blocks.forEach((block, i) => {
+    const link = block.querySelector('a')!;
+    let dragged = false;
+    block.addEventListener('pointerdown', (down) => {
+      dragged = false;
+      if (down.button || !down.isPrimary || board.classList.contains('clash')) return;
+      const [day, period] = spots[i];
+      const [width, height] = [block.offsetWidth, block.offsetHeight / lengths[i]];
+      let next: typeof spots | null = null;
+      const stop = new AbortController();
+      // On the window, because a quick flick leaves the block before its first move event.
+      const on = (type: string, run: (e: PointerEvent) => void) =>
+        addEventListener(type, (e) => { if ((e as PointerEvent).pointerId === down.pointerId) run(e as PointerEvent); }, { signal: stop.signal });
+      const end = (cancelled: boolean) => {
+        stop.abort();
+        if (!dragged) return;
+        if (cancelled) preview(i, day, period);
+        else if (!next || String(next) !== String(spots)) keep(i, next);
+        block.style.transform = '';
+        block.offsetWidth; // applies the new spot before sliding is switched back on
+        block.classList.remove('dragging');
+      };
+      on('pointermove', (e) => {
+        const [x, y] = [e.clientX - down.clientX, e.clientY - down.clientY];
+        if (!dragged && Math.hypot(x, y) < 6) return;
+        if (!dragged) {
+          dragged = true;
+          block.setPointerCapture(e.pointerId);
+          block.classList.add('dragging');
+        }
+        next = preview(i, day + Math.round(x / width), period + Math.round(y / height));
+        const [d, p] = next ? next[i] : spots[i];
+        block.style.transform = `translate(${x - (d - day) * width}px, ${y - (p - period) * height}px)`;
+      });
+      on('pointerup', () => end(false));
+      on('pointercancel', () => end(true));
+    });
+    // The browser still sends a click after a drag, which would open the page.
+    block.addEventListener('click', (e) => { if (dragged && e.detail) e.preventDefault(); }, true);
+    link.addEventListener('keydown', (e) => {
+      const step = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!step || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || board.classList.contains('clash')) return;
+      e.preventDefault();
+      const next = preview(i, spots[i][0] + step[0], spots[i][1] + step[1]);
+      if (!next || String(next) !== String(spots)) keep(i, next);
+    });
+  });
+
+  hint.textContent = 'Drag a block, or move it with the arrow keys. Each one is a link.';
   button.hidden = false;
   button.addEventListener('click', reschedule);
   narrow.addEventListener('change', settle);
@@ -89,7 +161,11 @@ const times = ['7:00', '8:30', '10:00', '11:30', '1:00', '2:30'];
   .block a:hover { box-shadow: inset 0 0 0 2px var(--color-ink); }
   .block a:focus-visible { outline-color: var(--color-ink); outline-offset: -3px; }
   .block small { display: block; margin-top: 4px; font-size: 14px; font-weight: 400; }
-  .clash .block a { box-shadow: inset 0 0 0 2px var(--color-moved); }
+  .block { touch-action: pan-y; } /* a finger moving up or down still scrolls the page */
+  .block a { cursor: grab; }
+  .block.dragging { z-index: 1; transition: none; }
+  .block.dragging a { cursor: grabbing; box-shadow: inset 0 0 0 2px var(--color-ink); }
+  .made-room a, .clash .block a { box-shadow: inset 0 0 0 2px var(--color-moved); }
   @media (max-width: 719px) {
     .week { --cols: 3; --rows: 6; --row: 70px; grid-template-columns: 42px 1fr; font-size: 13px; }
     .days span:nth-child(n + 4) { display: none; }

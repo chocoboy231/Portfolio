@@ -13,8 +13,14 @@ order: 2
 - Form values are sent to the database separately from the SQL, which blocks SQL injection.
 - Names and other details are escaped before they’re shown, so they can’t run as code.
 
-## What I’d improve now
+## What I fixed later
 
-- Editing should check the fields as carefully as adding does.
-- The repository needs a setup file for the database, so others can run it.
-- There’s no sign-in yet, so it isn’t ready for real student data.
+- Editing used to accept empty fields, because only the Add page checked them. Both pages now share one set of rules.
+- Names with an apostrophe, like D’Souza, were shown with stray symbols. They’re now saved exactly as typed.
+- The repository had no database file. It now has one, with setup steps, so others can run the app.
+
+I used Claude, an AI assistant, to find and make these fixes.
+
+## What’s still missing
+
+There’s no sign-in yet, so it isn’t ready for real student data.
